@@ -1,87 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="1.0"
-  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:med="http://www.univ-grenoble-alpes.fr/l3miage/medical">
 
-  <xsl:output method="html" encoding="UTF-8"/>
+<xsl:stylesheet
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:med="http://www.univ-grenoble-alpes.fr/l3miage/medical"
+    xmlns:act="http://www.univ-grenoble-alpes.fr/l3miage/actes"
+    exclude-result-prefixes="med act"
+    version="1.0">
 
-  <!-- Page -->
-  <xsl:template match="/">
-    <html lang="fr">
-      <head>
-        <title>
-          <xsl:value-of select="med:cabinet/med:nom"/>
-        </title>
-      </head>
-      <body>
-        <xsl:apply-templates select="med:cabinet"/>
-        <script src="../js/cabinet.js"></script>
-      </body>
-    </html>
-  </xsl:template>
+    <xsl:output method="html"/>
 
-  <!-- Cabinet -->
-  <xsl:template match="med:cabinet">
-    <header>
-      <p>Cabinet infirmier</p>
-      <h1>
-        <xsl:value-of select="med:nom"/>
-      </h1>
-      <p>
-        <xsl:value-of select="concat(med:adresse/med:numero, ' ', med:adresse/med:rue, ', ', med:adresse/med:codePostal, ' ', med:adresse/med:ville)"/>
-      </p>
-    </header>
+    <xsl:variable name="actes" select="document('actes.xml', /)/act:ngap"/>
 
-    <main>
-      <h2>Gestion du cabinet</h2>
+    <!-- parametre global : identifiant de l'infirmiere -->
+    <xsl:param name="destinedId">001</xsl:param>
 
-      <section id="infirmiers">
-        <h3>Infirmiers</h3>
-        <button type="button" id="ajouter-infirmier">+ Ajouter un infirmier</button>
+
+    <xsl:template match="/">
+        <!-- les patients qui ont une visite avec cette infirmiere -->
+        <xsl:variable name="mesPatients"
+                      select="med:cabinet/med:patients/med:patient[med:visite/@intervenant = $destinedId]"/>
+        <xsl:variable name="nb" select="count($mesPatients)"/>
+
+        <html>
+            <head>
+                <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+                <title>Page de l'infirmière</title>
+                <link rel="stylesheet" href="../css/infirmierPage.css"/>
+                <!-- le script openFacture-->
+                <script type="text/javascript" src="../js/buttonScript.js"><xsl:text> </xsl:text></script>
+            </head>
+            <body>
+                <!-- l accueil -->
+                <p>Bonjour <xsl:value-of select="med:cabinet/med:infirmiers/med:infirmier[@id = $destinedId]/med:prénom"/></p>
+                <p>Aujourd'hui , vous avez <xsl:value-of select="$nb"/> patients </p>
+
+                <!-- ces patients-->
+                <xsl:apply-templates select="$mesPatients"/>
+            </body>
+        </html>
+    </xsl:template>
+
+    <!--  un patient : nom, adresse, soins et bouton Facture -->
+    <xsl:template match="med:patient">
+        <h2><xsl:value-of select="concat(med:prénom, ' ', med:nom)"/></h2>
+
+        <xsl:apply-templates select="med:adresse"/>
+
+        <!-- les soins des visites de cette infirmiere -->
         <ul>
-          <xsl:apply-templates select="med:infirmiers/med:infirmier"/>
+            <xsl:apply-templates select="med:visite[@intervenant = $destinedId]/med:acte"/>
         </ul>
-      </section>
 
-      <section id="patients">
-        <h3>Patients</h3>
-        <button type="button" id="ajouter-patient">+ Ajouter un patient</button>
-        <ul>
-          <xsl:apply-templates select="med:patients/med:patient"/>
-        </ul>
-      </section>
-    </main>
-  </xsl:template>
+        <!-- les identifiants des actes-->
+        <xsl:variable name="listeActes">
+            <xsl:for-each select="med:visite[@intervenant = $destinedId]/med:acte">
+                <xsl:value-of select="@id"/>
+                <xsl:if test="position() != last()">
+                    <xsl:text> </xsl:text>
+                </xsl:if>
+            </xsl:for-each>
+        </xsl:variable>
 
-  <!-- Un infirmier -->
-  <xsl:template match="med:infirmier">
-    <li>
-      <img src="../img/{med:photo}"/>
-      <strong>
-        <xsl:value-of select="concat(med:prenom, ' ', med:nom)"/>
-      </strong>
-      <p>Identifiant <xsl:value-of select="@id"/>
-      </p>
-      <button type="button" class="modifier-infirmier">Modifier</button>
-      <button type="button" class="supprimer-infirmier">Supprimer</button>
-    </li>
-  </xsl:template>
+        <!--le bouton Facture -->
+        <xsl:element name="button">
+            <xsl:attribute name="onclick">
+                openFacture('<xsl:value-of select="med:prénom"/>',
+                            '<xsl:value-of select="med:nom"/>',
+                            '<xsl:value-of select="$listeActes"/>')
+            </xsl:attribute>
+            Facture
+        </xsl:element>
+    </xsl:template>
 
-  <!-- Un patient -->
-  <xsl:template match="med:patient">
-    <li>
-      <strong>
-        <xsl:value-of select="concat(med:prenom, ' ', med:nom)"/>
-      </strong>
-      <p>
-        <xsl:text>Né le </xsl:text>
-        <xsl:value-of select="med:naissance"/>
-        <xsl:text> à </xsl:text>
-        <xsl:value-of select="med:adresse/med:ville"/>
-      </p>
-      <button type="button" class="modifier-patient">Modifier</button>
-      <button type="button" class="supprimer-patient">Supprimer</button>
-    </li>
-  </xsl:template>
+    <!-- l'adresse mise en forme-->
+    <xsl:template match="med:adresse">
+        <p>
+            <xsl:if test="med:étage">étage <xsl:value-of select="med:étage"/>, </xsl:if>
+            <xsl:if test="med:numéro">
+                <xsl:value-of select="med:numéro"/>
+                <xsl:text> </xsl:text>
+            </xsl:if>
+            <xsl:value-of select="med:rue"/>
+            <br/>
+            <xsl:value-of select="concat(med:codePostal, ' ', med:ville)"/>
+        </p>
+    </xsl:template>
+
+    <!--  un soin -->
+    <xsl:template match="med:acte">
+        <xsl:variable name="id" select="@id"/>
+        <li><xsl:value-of select="$actes/act:actes/act:acte[@id = $id]"/></li>
+    </xsl:template>
 
 </xsl:stylesheet>

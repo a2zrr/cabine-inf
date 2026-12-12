@@ -6,15 +6,19 @@
            elementFormDefault="qualified"
     >
 
-
-    <xs:include schemaLocation="patient.xsd" />
-
+     <!-- l'element Racine -->
     <xs:element name="cabinet" type="Cabinet">
 
         <!--  unique idInfirmier -->
         <xs:key name="UniqueIdInfirmier">
             <xs:selector xpath="ci:infirmiers/ci:infirmier" />
             <xs:field xpath="@id" />
+        </xs:key>
+
+        <!-- unique NSS-->
+        <xs:key name="UniqueNumeroPatient">
+            <xs:selector xpath="ci:patients/ci:patient" />
+            <xs:field xpath="ci:numéro" />
         </xs:key>
 
         <xs:keyref name="visiteIntervenant" refer="UniqueIdInfirmier">
@@ -24,10 +28,15 @@
 
     </xs:element>
 
+    <!-- 7.4 : autres racines possibles-->
+    <xs:element name="adresse" type="Adresse" />
+    <xs:element name="infirmier" type="Infirmier" />
+    <xs:element name="infirmiers" type="Infirmiers" />
+
     <!-- type Cabinet-->
     <xs:complexType name="Cabinet">
         <xs:sequence>
-            <xs:element name="nom" />
+            <xs:element name="nom" type="xs:string" />
             <xs:element name="adresse" type="Adresse" />
             <xs:element name="infirmiers" type="Infirmiers" />
             <xs:element name="patients" type="Patients" />
@@ -35,7 +44,6 @@
     </xs:complexType>
 
     <!-- type Infirmiers -->
-    <!-- on a 3 infirmieres, mais on peux s'agrandir-->
     <xs:complexType name="Infirmiers">
         <xs:sequence>
             <xs:element name="infirmier" type="Infirmier"  maxOccurs="unbounded" />
@@ -45,11 +53,88 @@
     <!-- type Infirmier-->
     <xs:complexType name="Infirmier">
         <xs:sequence>
-            <xs:element name="nom" />
-            <xs:element name="prenom" />
+            <xs:element name="nom" type="xs:string" />
+            <xs:element name="prénom" type="xs:string" />
             <xs:element name="photo" type="xs:anyURI" />
         </xs:sequence>
         <xs:attribute name="id" type="IdInfirmier" use="required" />
     </xs:complexType>
+
+    <!-- type Patients -->
+    <xs:complexType name="Patients">
+        <xs:sequence>
+            <xs:element name="patient" type="Patient" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- type Patient -->
+    <xs:complexType name="Patient">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string" />
+            <xs:element name="prénom" type="xs:string" />
+            <xs:element name="sexe" type="Sexe" />
+            <xs:element name="naissance" type="xs:date" />
+            <xs:element name="numéro" type="NumeroSecu" />
+            <xs:element name="adresse" type="Adresse" />
+            <xs:element name="visite" type="Visite" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- type Visite -->
+    <xs:complexType name="Visite">
+        <xs:sequence>
+            <xs:element name="acte" type="Acte" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute name="date" type="xs:date" use="required" />
+        <xs:attribute name="intervenant" type="IdInfirmier" />
+    </xs:complexType>
+
+    <!-- type Acte -->
+    <xs:complexType name="Acte">
+        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+
+    <!-- the type Numero Securite sociale-->
+    <xs:simpleType name="NumeroSecu">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[12][0-9]{14}" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- type sex must be just M or F -->
+    <xs:simpleType name="Sexe">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="M" />
+            <xs:enumeration value="F" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    
+    <!--  Shared types (used by the patients and the cabinet)  -->
+
+    <!-- type adresse-->
+    <xs:complexType name="Adresse">
+        <xs:sequence>
+            <xs:element name="étage" type="xs:int" minOccurs="0" />
+            <xs:element name="numéro" type="xs:positiveInteger" minOccurs="0" />
+            <xs:element name="rue" type="xs:string" />
+            <xs:element name="codePostal" type="CodePostal" />
+            <xs:element name="ville" type="xs:string" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- le code postal (un nombre a 5 chiffres) -->
+    <xs:simpleType name="CodePostal">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{5}" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- id infirmier 3 chifres-->
+    <xs:simpleType name="IdInfirmier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{3}" />
+        </xs:restriction>
+    </xs:simpleType>
 
 </xs:schema>

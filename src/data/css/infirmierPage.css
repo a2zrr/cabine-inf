@@ -1,0 +1,77 @@
+:root {
+    --orange: #ea580c;
+    --orange-fonce: #c2410c;
+    --orange-tres-fonce: #9a3412;
+    --fond: #fff7ed;
+    --texte: #1f2937;
+    --gris: #6b7280;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--fond);
+    color: var(--texte);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+body > p:first-of-type {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: var(--orange-fonce);
+    margin-bottom: 4px;
+}
+
+body > p:nth-of-type(2) {
+    color: var(--gris);
+    margin-top: 0;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--orange);
+}
+
+h2 {
+    background-color: white;
+    border-left: 6px solid var(--orange);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 30px 0 8px 0;
+    font-size: 1.25em;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+h2 + p {
+    color: var(--gris);
+    margin: 0 0 10px 20px;
+    line-height: 1.4;
+}
+
+ul {
+    background-color: white;
+    border-radius: 6px;
+    padding: 10px 10px 10px 36px;
+    margin: 0 0 12px 0;
+}
+
+li {
+    margin: 4px 0;
+}
+
+li::marker {
+    color: var(--orange);
+}
+
+button {
+    background-color: var(--orange-fonce);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 22px;
+    font-size: 0.95em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--orange-tres-fonce);
+}

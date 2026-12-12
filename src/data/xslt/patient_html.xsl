@@ -1,85 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="1.0"
+
+<xsl:stylesheet
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-    xmlns:med="http://www.univ-grenoble-alpes.fr/l3miage/medical">
+    version="1.0">
 
-    <xsl:output method="html" encoding="UTF-8"/>
-
+    <xsl:output method="html"/>
 
     <xsl:template match="/">
-        <html lang="fr">
+        <html>
             <head>
+                <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
                 <title>Fiche patient</title>
+                <link rel="stylesheet" href="../css/pagePatient.css"/>
             </head>
             <body>
-                <a href="cabinet.html">Retour</a>
-                <xsl:apply-templates select="med:cabinet/med:patients/med:patient[med:nom = 'Orouge']"/>
-                <script src="../js/patient.js"></script>
+                <xsl:apply-templates select="patient"/>
             </body>
         </html>
     </xsl:template>
 
+    <!-- le patient-->
+    <xsl:template match="patient">
+        <h1>Fiche de <xsl:value-of select="concat(prénom, ' ', nom)"/></h1>
 
-    <xsl:template match="med:patient">
+        <h2>État civil</h2>
+        <p>
+            Sexe : <xsl:value-of select="sexe"/><br/>
+            Né(e) le : <xsl:value-of select="naissance"/><br/>
+            Numéro de sécurité sociale : <xsl:value-of select="numéroSS"/>
+        </p>
 
-<header>
-            <p>Fiche patient</p>
-            <h1><xsl:value-of select="concat(med:prenom, ' ', med:nom)"/></h1>
-        </header>
+        <h2>Adresse</h2>
+        <xsl:apply-templates select="adresse"/>
 
-        <main>
-            <dl>
-                <dt>Sexe</dt>
-                <dd><xsl:value-of select="med:sexe"/></dd>
-
-                <dt>Date de naissance</dt>
-                <dd><xsl:value-of select="med:naissance"/></dd>
-
-                <dt>Numéro de sécurité sociale</dt>
-                <dd><xsl:value-of select="med:numero"/></dd>
-
-                <dt>Adresse</dt>
-                <dd>
-                    <xsl:value-of select="concat(med:adresse/med:numero, ' ', med:adresse/med:rue, ' ', med:adresse/med:codePostal, ' ', med:adresse/med:ville)"/>
-                </dd>
-            </dl>
-
-            <section id="visites">
-                <h2>Visites</h2>
-                <ul>
-                    <xsl:apply-templates select="med:visite"/>
-                </ul>
-            </section>
-        </main>
+        <h2>Vos rendez-vous</h2>
+        <p>Vous avez <xsl:value-of select="count(visite)"/> visite(s) prévue(s)</p>
+        <xsl:apply-templates select="visite"/>
     </xsl:template>
 
-<xsl:template match="med:visite">
-    <xsl:variable name="id" select="@intervenant"/>
-    <li>
-        <p><xsl:value-of select="@date"/></p>
-        <xsl:apply-templates select="med:acte"/>
-        <p>Intervenant</p>
-        <xsl:choose>
-            <xsl:when test="@intervenant">
-                <p>
-                    <xsl:value-of select="/med:cabinet/med:infirmiers/med:infirmier[@id = $id]/med:prenom"/>
-                    <xsl:text> </xsl:text>
-                    <xsl:value-of select="/med:cabinet/med:infirmiers/med:infirmier[@id = $id]/med:nom"/>
-                </p>
-            </xsl:when>
-            <xsl:otherwise>
-                <p>Non affectée</p>
-            </xsl:otherwise>
-        </xsl:choose>
-    </li>
-</xsl:template>
-
-    <xsl:template match="med:acte">
+    <!--l'adresse -->
+    <xsl:template match="adresse">
         <p>
-            <span><xsl:value-of select="@id"/></span>
-            <xsl:text> </xsl:text>
-            <xsl:value-of select="."/>
+            <xsl:if test="étage">étage <xsl:value-of select="étage"/>, </xsl:if>
+            <xsl:if test="numéro">
+                <xsl:value-of select="numéro"/>
+                <xsl:text> </xsl:text>
+            </xsl:if>
+            <xsl:value-of select="rue"/>
+            <br/>
+            <xsl:value-of select="concat(codePostal, ' ', ville)"/>
         </p>
+    </xsl:template>
+
+    <!--une visite-->
+    <xsl:template match="visite">
+        <h3>Visite du <xsl:value-of select="@date"/></h3>
+        <p>
+            Infirmier(e) :
+            <xsl:choose>
+                <xsl:when test="intervenant">
+                    <xsl:value-of select="concat(intervenant/prénom, ' ', intervenant/nom)"/>
+                </xsl:when>
+                <xsl:otherwise>pas encore choisie</xsl:otherwise>
+            </xsl:choose>
+        </p>
+        <ul>
+            <xsl:apply-templates select="acte"/>
+        </ul>
+    </xsl:template>
+
+    <!--  un soin -->
+    <xsl:template match="acte">
+        <li><xsl:value-of select="."/></li>
     </xsl:template>
 
 </xsl:stylesheet>

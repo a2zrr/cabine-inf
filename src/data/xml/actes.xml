@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ngap>
+<ngap xmlns="http://www.univ-grenoble-alpes.fr/l3miage/actes">
     <types>
         <type id="pi">prélèvements et injections</type>
         <type id="pc">pansements courants</type>

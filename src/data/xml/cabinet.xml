@@ -1,118 +1,122 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 
-<cabinet
-    xmlns="http://www.univ-grenoble-alpes.fr/l3miage/medical"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.univ-grenoble-alpes.fr/l3miage/medical ../xsd/cabinet.xsd"
->
+<cabinet xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+         xmlns="http://www.univ-grenoble-alpes.fr/l3miage/medical">
 
-    <nom>Soins a Grenoble</nom>
+    <nom>Soins à Grenoble</nom>
 
     <adresse>
-        <numero>60</numero>
+        <numéro>60</numéro>
         <rue>rue de la Chimie</rue>
         <codePostal>38401</codePostal>
         <ville>Grenoble</ville>
     </adresse>
 
 
-    <!-- list of our infirmiers -->
     <infirmiers>
+
         <infirmier id="001">
-            <nom>Frechie</nom>
-            <prenom>Sarah</prenom>
+            <nom>Fréchie</nom>
+            <prénom>Sarah</prénom>
             <photo>sarah.png</photo>
         </infirmier>
+
         <infirmier id="002">
-            <nom>Sticke</nom>
-            <prenom>Sophie</prenom>
+            <nom>Stické</nom>
+            <prénom>Sophie</prénom>
             <photo>sophie.jpg</photo>
         </infirmier>
+
         <infirmier id="003">
             <nom>Ochon</nom>
-            <prenom>Paul</prenom>
+            <prénom>Paul</prénom>
             <photo>paul.png</photo>
         </infirmier>
+
     </infirmiers>
 
 
-    <!-- list of our pation -->
     <patients>
 
-        <!-- Patient 1 -->
         <patient>
-            <nom>Alecole</nom>
-            <prenom>Yvon</prenom>
+            <nom>Alécole</nom>
+            <prénom>Yvon</prénom>
             <sexe>M</sexe>
             <naissance>1998-08-22</naissance>
-            <numero>198082205545852</numero>
+            <numéro>198082205545852</numéro>
+
             <adresse>
-                <etage>6</etage>
-                <numero>50</numero>
-                <rue>avenue Felix Viallet</rue>
+                <étage>6</étage>
+                <numéro>50</numéro>
+                <rue>avenue Félix Viallet</rue>
                 <codePostal>38031</codePostal>
-                <ville>grenoble</ville>
+                <ville>Grenoble</ville>
             </adresse>
+
             <visite date="2015-12-08" intervenant="001">
-                <acte id="109">Soins infirmiers a domicile</acte>
+                <acte id="109" />
             </visite>
         </patient>
 
-        <!-- Patient 2-->
+
         <patient>
             <nom>Orouge</nom>
-            <prenom>Elvire</prenom>
+            <prénom>Elvire</prénom>
             <sexe>F</sexe>
             <naissance>1982-03-08</naissance>
-            <numero>198082205545852</numero>
+            <numéro>282033851600283</numéro>
+
             <adresse>
                 <rue>Rond-Point de la Croix de Vie</rue>
                 <codePostal>38700</codePostal>
                 <ville>La Tronche</ville>
             </adresse>
 
-            <!-- L'infirmiere pas encore ete affectee -->
             <visite date="2015-12-08">
-                <acte id="104">Pansement de brulure etendue</acte>
+                <acte id="104" />
             </visite>
         </patient>
 
 
-        <!-- patient 3-->
         <patient>
             <nom>Pien</nom>
-            <prenom>Oscare</prenom>
+            <prénom>Oscare</prénom>
             <sexe>M</sexe>
             <naissance>1975-03-25</naissance>
-            <numero>198082205545852</numero>
+            <numéro>175033818500326</numéro>
+
             <adresse>
                 <rue>rue Casimir Brenier</rue>
                 <codePostal>38000</codePostal>
                 <ville>Grenoble</ville>
             </adresse>
+
             <visite date="2015-12-08" intervenant="002">
-                <acte id="101">une ponction veineuse directe </acte>
-                <acte id="102">une injection intraveineuse directe isolee d'anthalgiques</acte>
+                <acte id="102" />
             </visite>
         </patient>
 
 
-        <!-- patient 4 -->
         <patient>
-            <nom>Kapoetla</nom>
-            <prenom>Xavier</prenom>
+            <nom>Kapoëtla</nom>
+            <prénom>Xavier</prénom>
             <sexe>M</sexe>
             <naissance>2011-08-02</naissance>
-            <numero>198082205545852</numero>
+            <numéro>111083818500440</numéro>
+
             <adresse>
-                <numero>25</numero>
+                <numéro>25</numéro>
                 <rue>rue des Martyrs</rue>
                 <codePostal>38042</codePostal>
                 <ville>Grenoble</ville>
             </adresse>
+
             <visite date="2015-12-08" intervenant="003">
-                <acte id="103">pour recevoir l'injection de plusieurs allergenesafin d'etre desensibilise</acte>
+                <acte id="103" />
             </visite>
         </patient>
+
     </patients>
+
 </cabinet>
